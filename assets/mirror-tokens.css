@@ -1,0 +1,33 @@
+/* horizon-ui-refactor 令牌模板：复制到 src/styles/<page>.css 并由 index.css @import */
+/* 字体文件复制到 src/assets/fonts/<page>/（fontsource via jsDelivr，OFL） */
+@font-face { font-family: 'Instrument Sans'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('@/assets/fonts/mirror/instrument-sans-latin-wght-normal.woff2') format('woff2'); }
+@font-face { font-family: 'DM Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('@/assets/fonts/mirror/dm-mono-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'DM Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url('@/assets/fonts/mirror/dm-mono-latin-500-normal.woff2') format('woff2'); }
+
+@theme {
+  /* 缩放补偿系数：由页面 scope 根 inline 注入 --m-k = max(1, 1920/视口宽) */
+  --m-k: 1;
+  --color-m-bg: #f7f8fa;
+  --color-m-card: #ffffff;
+  --color-m-surface: #edf0f4;
+  --color-m-ink: #1c2431;
+  --color-m-muted: #646d7c;
+  --color-m-note: #5a6472;
+  --color-m-line: #d3d8e0;
+  --color-m-hair: #e8ebf0;
+  --color-m-acc: #3e63f5;
+  --color-m-meter: #5b7bf7;
+  --color-m-ok: #22c55e;
+  --color-m-warn: #f59e0b;
+  --color-m-warn-ink: #a16207;
+  --font-m-display: 'Instrument Sans', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --font-m-mono: 'DM Mono', ui-monospace, Consolas, monospace;
+}
+
+/* 字号/间距写法示例（var 必须在 utility 的 calc 内，勿写进 @theme 值）：
+   text-[calc(16px*var(--m-k))]  p-[calc(16px*var(--m-k))]  gap-[calc(24px*var(--m-k))]
+   报头渐变：bg-[linear-gradient(118deg,#eef4fd_0%,#f6f8fd_46%,#eef6f3_100%)]
+   点阵：before:bg-[radial-gradient(rgba(28,36,49,0.055)_1px,transparent_1px)] before:bg-[length:22px_22px]
+        before:[mask-image:linear-gradient(100deg,transparent_30%,#000_78%)]
+   按钮字色（对抗 EP 无层 button{color:inherit}）：text-white! / text-m-muted!
+*/
